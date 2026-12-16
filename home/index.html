@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'; manifest-src 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>смэш AI — помощник для электронного журнала</title>
+  <meta name="description" content="смэш AI помогает с домашними заданиями из электронного журнала, отвечает на тесты, подгружает вложения и находит ГДЗ. Для Chrome, Edge, Яндекс Браузера и Firefox." />
+  <link rel="icon" href="/sm/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/sm/assets/icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/sm/assets/icons/favicon-16.png" />
+  <link rel="apple-touch-icon" href="/sm/assets/icons/apple-touch-icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="смэш AI" />
+  <meta property="og:title" content="смэш AI — помощник для электронного журнала" />
+  <meta property="og:description" content="смэш AI помогает с домашними заданиями из электронного журнала, отвечает на тесты, подгружает вложения и находит ГДЗ. Для Chrome, Edge, Яндекс Браузера и Firefox." />
+
+
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="смэш AI — помощник электронного журнала" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="смэш AI — помощник для электронного журнала" />
+  <meta name="twitter:description" content="смэш AI помогает с домашними заданиями из электронного журнала, отвечает на тесты, подгружает вложения и находит ГДЗ. Для Chrome, Edge, Яндекс Браузера и Firefox." />
+
+  <meta name="author" content="Саклаков Даниил Денисович" />
+  <meta name="keywords" content="смэш AI, помощник домашних заданий, электронный дневник, электронный журнал, решение тестов, ответы на тесты, ГДЗ, ГДЗ по учебникам, расширение для Chrome, расширение для Microsoft Edge, Яндекс Браузер, расширение для Firefox, ИИ помощник, домашка" />
+
+  <meta property="og:locale" content="ru_RU" />
+  <meta name="geo.region" content="RU" />
+  <meta name="geo.placename" content="Россия" />
+
+
+  <link rel="stylesheet" href="/sm/styles/theme.css?v=2" />
+  <link rel="stylesheet" href="/sm/styles/site.css?v=9" />
+  <link rel="stylesheet" href="/sm/styles/glass.css?v=2" />
+  <script src="/sm/scripts/theme.js"></script>
+  <link rel="stylesheet" href="/sm/styles/winter.css" />
+  <script src="/sm/scripts/winter.js" defer></script>
+  <script src="/sm/scripts/glass.js" defer></script>
+  <script src="/sm/scripts/media.js" defer></script>
+  <script src="/sm/scripts/menu.js" defer></script>
+  <script src="/sm/scripts/fx.js" defer></script>
+  <noscript>
+    <style>
+      @media (max-width: 880px) {
+        .nav-inner { height: auto; flex-wrap: wrap; padding: 10px 0; row-gap: 8px; }
+        .nav-links { display: flex !important; order: 3; width: 100%; margin-left: 0; gap: 4px 8px; flex-wrap: wrap; }
+        .nav-toggle { display: none !important; }
+      }
+    </style>
+  </noscript>
+  </head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="/sm/home/" class="brand" aria-label="смэш AI — на главную">
+        <img src="/sm/assets/icons/logo-mark.png" class="brandmark" alt="" aria-hidden="true" />
+        <div class="brand-text">
+          <span class="brand-name">смэш AI</span>
+          <span class="brand-sub">Помощник электронного журнала</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Основное меню">
+        <a href="/sm/home/" class="nav-link active">Главная</a>
+        <a href="/sm/how-it-works/" class="nav-link">Как это работает</a>
+        <a href="/sm/pricing/" class="nav-link">Тарифы</a>
+        <a href="/sm/install/" class="nav-link">Установить</a>
+      </nav>
+      <div class="nav-right">
+        <button id="themeBtn" class="icon-btn" title="Сменить тему" aria-label="Сменить тему">
+          <svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="/sm/install/" class="btn btn-primary btn-sm">Установить</a>
+        <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-controls="mobileMenu" aria-expanded="false">
+          <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <nav id="mobileMenu" class="mobile-menu" aria-label="Мобильное меню">
+    <a href="/sm/home/" class="nav-link active">Главная</a>
+    <a href="/sm/how-it-works/" class="nav-link">Как это работает</a>
+    <a href="/sm/pricing/" class="nav-link">Тарифы</a>
+    <a href="/sm/install/" class="nav-link">Установить</a>
+    <a href="/sm/install/" class="btn btn-primary mobile-cta">Установить смэш AI</a>
+  </nav>
+
+  <main>
+  <div class="public-preview-note" role="note">Рождественский предпросмотр · установка и оплата отключены</div>
+    <section class="section hero">
+      <div class="wrap">
+        <div class="hero-copy">
+          <span class="browser-badge">
+            <span class="browser-logos" aria-hidden="true">
+              <svg class="b-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12 L2.91 6.75 A10.5 10.5 0 0 1 21.09 6.75 Z" fill="#EA4335"/>
+                <path d="M12 12 L21.09 6.75 A10.5 10.5 0 0 1 12 22.5 Z" fill="#34A853"/>
+                <path d="M12 12 L12 22.5 A10.5 10.5 0 0 1 2.91 6.75 Z" fill="#FBBC05"/>
+                <circle cx="12" cy="12" r="4.6" fill="#fff"/>
+                <circle cx="12" cy="12" r="3.7" fill="#4285F4"/>
+              </svg>
+              <svg class="b-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="12" fill="#FC3F1D"/>
+                <text x="12" y="12" text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="15" font-weight="800">Я</text>
+              </svg>
+              <svg class="b-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="edgeBadge" x1="3" y1="20" x2="20" y2="5" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#2BB36C"/><stop offset=".5" stop-color="#1AA0AE"/><stop offset="1" stop-color="#2160C4"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="12" cy="12" r="12" fill="url(#edgeBadge)"/>
+                <path fill="#fff" d="M17.4 13.1c.3-.7.4-1.4.4-2.1 0-2.9-2.4-5-5.5-5-3.2 0-5.7 2.6-5.7 5.9 0 3.4 2.6 6 6.1 6 1.7 0 3.2-.6 4.2-1.6-.7.4-1.5.6-2.4.6-2 0-3.6-1.3-4-3.2-.1-.5-.1-1 0-1.5.3-1.3 1.3-2.1 2.5-2.1.9 0 1.6.4 2 1.1.4.7 1 1.1 1.7 1.1.4 0 .8-.2 1-.7z"/>
+              </svg>
+              <img class="b-logo" src="/sm/assets/icons/firefox-48.png" width="22" height="22" alt="" />
+            </span>
+            Для Chrome, Edge, Яндекс Браузера и Firefox
+          </span>
+          <h1 class="display">Вся домашка из журнала <em>за пару секунд</em>.</h1>
+          <p class="lede">
+            смэш AI открывает задания прямо в журнале, понимает предмет и тип вопроса
+            и даёт готовый ответ. Файлы из задания подхватывает сам, скачивать ничего
+            не нужно.
+          </p>
+          <div class="cta-row">
+            <a href="/sm/install/" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Установить смэш AI
+            </a>
+            <a href="/sm/how-it-works/" class="btn btn-ghost">Как это работает</a>
+          </div>
+          <div class="meta-row">
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Работает в вашей сессии журнала
+            </span>
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Локальная история, 7 дней
+            </span>
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Без сервера, без аккаунта
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-media-wrap float">
+            <div class="browser">
+              <div class="browser-bar">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  электронный журнал
+                </span>
+              </div>
+              <img class="preview-still" src="/sm/assets/video/journal-demo.jpg" height="844" width="1280" alt="смэш AI решает домашку прямо в открытом электронном журнале" />
+            </div>
+            <span class="hero-chip hero-chip--file" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+              PDF подхвачен сам
+            </span>
+            <span class="hero-chip hero-chip--done" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 5-5"/></svg>
+              Ответ готов
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Алгебра</span><span>Геометрия</span><span>Физика</span><span>Химия</span><span>Биология</span><span>Русский язык</span><span>Литература</span><span>История</span><span>Обществознание</span><span>География</span><span>Английский</span><span>Информатика</span>
+        <span>Алгебра</span><span>Геометрия</span><span>Физика</span><span>Химия</span><span>Биология</span><span>Русский язык</span><span>Литература</span><span>История</span><span>Обществознание</span><span>География</span><span>Английский</span><span>Информатика</span>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Возможности</span>
+          <h2>Что умеет смэш AI</h2>
+          <p>Три вещи, на которые раньше уходил весь вечер.</p>
+        </div>
+        <div class="features features-desktop">
+          <article class="feature" data-reveal>
+            <div class="feature-copy">
+              <span class="feature-kicker">01 · Тесты</span>
+              <h3>Решает тесты за один клик</h3>
+              <p>Откройте тест в журнале и нажмите на смэш AI. Он снимает страницу, разбирает вопросы и выдаёт ответы — номерами и вариантами. Остаётся только вставить.</p>
+              <ul class="feature-points">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Видит вопрос целиком, вместе с картинками</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Отвечает в формате, который удобно перенести</li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <div class="frame">
+                <img class="preview-still" src="/sm/assets/video/tests-demo.jpg" height="1000" width="1400" alt="смэш AI решает тест и выдаёт ответы номерами" />
+              </div>
+            </div>
+          </article>
+
+          <article class="feature feature--rev" data-reveal>
+            <div class="feature-copy">
+              <span class="feature-kicker">02 · Вложения</span>
+              <h3>Сам достаёт вложения</h3>
+              <p>К заданию прикреплён pdf, docx или фото? смэш AI находит файл в журнале и подгружает его в диалог сам. Скачивать и перетаскивать вручную ничего не нужно.</p>
+              <ul class="feature-points">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Понимает pdf, docx, фото и сканы страниц</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Файл попадает в ответ без лишних шагов</li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <div class="frame">
+                <img class="preview-still" src="/sm/assets/video/attachments-demo.jpg" height="1000" width="1400" alt="смэш AI сам находит файл учителя в журнале и прикладывает его к заданию" />
+              </div>
+            </div>
+          </article>
+
+          <article class="feature" data-reveal>
+            <div class="feature-copy">
+              <span class="feature-kicker">03 · ГДЗ</span>
+              <h3>Знает ваши учебники</h3>
+              <p>смэш AI узнаёт ваши учебники и рабочие тетради и находит готовые ответы из ГДЗ — по нужной странице и номеру.</p>
+              <ul class="feature-points">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Опирается на ваш учебник, а не на случайный</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Находит ответ по странице и номеру задания</li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <div class="frame">
+                <img class="preview-still" src="/sm/assets/video/gdz-demo.jpg" height="1000" width="1400" alt="смэш AI даёт ответы из ГДЗ по вашему учебнику" />
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Mobile keeps the tap-to-play card grid; shown only <=880px -->
+        <div class="cards-3 cards-mobile">
+          <div class="card">
+            <div class="card-media card-media--hover">
+              <span class="card-num">1</span>
+              <img class="preview-still" src="/sm/assets/video/tests-demo.jpg" height="1000" width="1400" alt="смэш AI решает тест и выдаёт ответы номерами" />
+              <span class="play-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                <span class="hint-hover">Наведите, чтобы посмотреть</span>
+                <span class="hint-tap">Нажмите, чтобы посмотреть</span>
+              </span>
+            </div>
+            <h3>Решает тесты</h3>
+            <p>Кликните на странице теста. смэш AI снимает скриншот, разбирает вопросы и выдаёт ответы номерами и вариантами. Остаётся вставить.</p>
+          </div>
+          <div class="card">
+            <div class="card-media card-media--hover">
+              <span class="card-num">2</span>
+              <img class="preview-still" src="/sm/assets/video/attachments-demo.jpg" height="1000" width="1400" alt="смэш AI сам находит файл учителя в журнале и прикладывает его к заданию" />
+              <span class="play-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                <span class="hint-hover">Наведите, чтобы посмотреть</span>
+                <span class="hint-tap">Нажмите, чтобы посмотреть</span>
+              </span>
+            </div>
+            <h3>Сам достаёт вложения</h3>
+            <p>К заданию прикреплён pdf, docx или фото? смэш AI сам находит файл в журнале и подгружает его в диалог. Скачивать и перетаскивать вручную не нужно.</p>
+          </div>
+          <div class="card">
+            <div class="card-media card-media--hover">
+              <span class="card-num">3</span>
+              <img class="preview-still" src="/sm/assets/video/gdz-demo.jpg" height="1000" width="1400" alt="смэш AI даёт ответы из ГДЗ по вашему учебнику" />
+              <span class="play-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                <span class="hint-hover">Наведите, чтобы посмотреть</span>
+                <span class="hint-tap">Нажмите, чтобы посмотреть</span>
+              </span>
+            </div>
+            <h3>Знает ваши учебники</h3>
+            <p>смэш AI узнаёт ваши учебники и рабочие тетради и находит готовые ответы из ГДЗ по нужной странице и номеру.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section solve-all" id="solve-all" aria-labelledby="solve-all-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Решить всё</span>
+          <h2 id="solve-all-title">Вся неделя за одно нажатие</h2>
+          <p>Кнопка «Решить всё» стоит прямо в журнале. смэш AI сам проходит задания по очереди: отвечает на тесты, находит номера в ГДЗ и решает файлы учителя.</p>
+          <a class="pro-note" href="/sm/pricing/#pro">
+            <span class="pro-tag">Про</span>
+            Только в тарифе «Про» · 349 ₽ в месяц
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="solve-all-media" data-reveal>
+          <div class="frame">
+            <img class="preview-still" src="/sm/assets/video/solve-all-demo.jpg" height="900" width="1600" alt="Одно нажатие «Решить всё»: смэш AI решает тесты, находит ГДЗ и разбирает файл учителя, а в журнале появляется «Обработано: 4 из 4»" />
+          </div>
+        </div>
+        <ol class="solve-steps">
+          <li data-reveal>
+            <span class="solve-step-num" aria-hidden="true">1</span>
+            <div>
+              <h3>Нажмите «Решить всё»</h3>
+              <p>Кнопка появляется на странице журнала и в окне расширения.</p>
+            </div>
+          </li>
+          <li data-reveal style="--rd: 1">
+            <span class="solve-step-num" aria-hidden="true">2</span>
+            <div>
+              <h3>смэш AI идёт по списку</h3>
+              <p>Тесты, номера из учебника, вложения учителя — по очереди и у вас на глазах.</p>
+            </div>
+          </li>
+          <li data-reveal style="--rd: 2">
+            <span class="solve-step-num" aria-hidden="true">3</span>
+            <div>
+              <h3>Сдаёте вы сами</h3>
+              <p>«Завершить» в тесте смэш AI не нажимает: проверить ответы и отправить работу — ваше решение.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section safety">
+      <div class="wrap safety-inner">
+        <div class="safety-head" data-reveal>
+          <h2>Безопасно по умолчанию</h2>
+          <p>смэш AI работает в вашей же вкладке журнала — той, где вы уже вошли. Без отдельного аккаунта и без нашего сервера: история ответов остаётся только у вас.</p>
+        </div>
+        <div class="safety-points">
+          <div class="safety-point" data-reveal>
+            <span class="sp-ico" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <h3>Ваша сессия журнала</h3>
+            <p>Расширение действует в открытой вкладке. Логиниться куда-то ещё не нужно.</p>
+          </div>
+          <div class="safety-point" data-reveal style="--rd: 1">
+            <span class="sp-ico" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .9-8.92 6 6 0 0 0-11-1.6"/><path d="M4 14.5A4 4 0 0 0 7.5 19H14"/><line x1="3" y1="3" x2="21" y2="21"/></svg>
+            </span>
+            <h3>Без сервера и аккаунта</h3>
+            <p>Мы не собираем и не храним ваши задания и ответы у себя.</p>
+          </div>
+          <div class="safety-point" data-reveal style="--rd: 2">
+            <span class="sp-ico" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <h3>Локальная история</h3>
+            <p>Последние ответы лежат в браузере 7 дней и стираются сами.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="cta-final" data-reveal>
+          <h2>Освободите вечер уже сегодня</h2>
+          <p>Поставьте смэш AI и решайте домашку из журнала за пару секунд. Подписка от 149 ₽ в месяц, без аккаунта.</p>
+          <div class="cta-row">
+            <a href="/sm/install/" class="btn btn-primary btn-lg">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Установить смэш AI
+            </a>
+            <a href="/sm/how-it-works/" class="btn btn-ghost btn-lg">Как это работает</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col footer-about">
+          <a href="/sm/home/" class="brand" aria-label="смэш AI — на главную">
+            <img src="/sm/assets/icons/logo-mark.png" class="brandmark" alt="" aria-hidden="true" />
+            <span class="brand-name">смэш AI</span>
+          </a>
+          <p>Помощник электронного журнала: решает тесты, сам достаёт вложения и находит ГДЗ по вашим учебникам.</p>
+        </div>
+        <nav class="footer-col" aria-label="Разделы сайта">
+          <h4>Продукт</h4>
+          <a href="/sm/home/">Главная</a>
+          <a href="/sm/how-it-works/">Как это работает</a>
+          <a href="/sm/pricing/">Тарифы</a>
+          <a href="/sm/install/">Установить</a>
+        </nav>
+        
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 смэш AI. Все права защищены.</span>
+        
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

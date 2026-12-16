@@ -1,0 +1,292 @@
+/* A snowy edition of the existing glass theme. Loaded in place of scene.js.
+   All models are local, rendered once, not re-drawn on each frame. */
+:root {
+  --berry: #bd2945;
+  --berry-button: #c22e4b;
+  --berry-deep: #ab1e3c;
+  --berry-ink: #fffaf6;
+  --snow-tint: #257578;
+  --toy-shadow: drop-shadow(0 3px 1px #22484e20) drop-shadow(0 10px 9px #60413720);
+}
+@supports (color: light-dark(black, white)) {
+  :root, :root[data-theme], :root:not([data-theme]) {
+    --bg: light-dark(#f8f7f1, #0d2024);
+    --text: light-dark(#162c30, #fff8f1);
+    --secondary: light-dark(#445756, #c0d0cc);
+    --tertiary: light-dark(#4e6361, #b2c7c2);
+    --accent: light-dark(#09716c, #62dbcd);
+    --berry: light-dark(#b82844, #ff959d);
+    --berry-button: light-dark(#c22e4b, #ff8994);
+    --berry-deep: light-dark(#a21c3a, #ffa1aa);
+    --berry-ink: light-dark(#fffcf8, #35131b);
+    --snow-tint: light-dark(#147270, #eafffa);
+    --glass: light-dark(#ffffffa8, #1d383aac);
+    --glass-strong: light-dark(#fffdf8e8, #142c2eed);
+    --glass-line: light-dark(#ffffffeb, #d4fffc29);
+    --spot: light-dark(#ec445917, #ff898e1a);
+  }
+}
+.winter-woods, .winter-snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.winter-woods {
+  background:
+    radial-gradient(52% 75% at 101% 10%, #359e972b, transparent),
+    radial-gradient(51% 58% at 2% 12%, #ff7b881e, transparent),
+    radial-gradient(61% 65% at 5% 98%, #4fb6ac24, transparent);
+}
+.winter-woods::before, .winter-woods::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  width: min(57vw, 840px);
+  aspect-ratio: 400/148;
+  background: var(--accent);
+  opacity: .16;
+  mask: url("../assets/winter/forest.svg") bottom/contain no-repeat;
+  -webkit-mask: url("../assets/winter/forest.svg") bottom/contain no-repeat;
+}
+.winter-woods::after { right: 0; transform: scaleX(-1); width: min(44vw, 610px); }
+.winter-snow {
+  mask-image: linear-gradient(90deg, black, #0007 33% 67%, black);
+  -webkit-mask-image: linear-gradient(90deg, black, #0007 33% 67%, black);
+}
+.winter-snow::before, .winter-snow::after {
+  content: "";
+  position: absolute;
+  inset: -360px -80px 0;
+  background: var(--snow-tint);
+  opacity: .24;
+  mask: url("../assets/winter/flurry.svg") repeat;
+  -webkit-mask: url("../assets/winter/flurry.svg") repeat;
+}
+.winter-snow::after {
+  mask-size: 294px 252px;
+  -webkit-mask-size: 294px 252px;
+  inset: -252px -80px 0;
+  opacity: .14;
+}
+.winter-switch[aria-pressed="true"] { color: var(--berry); background-color: color-mix(in srgb, currentColor 8%, transparent); }
+.winter-switch[aria-pressed="true"] .winter-off { display: none; }
+.winter-switch:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.nav .brand, .footer .brand, .hero-media-wrap, .hiw-head, .install-hero,
+.section-head:has(+ .pricing-grid), .checkout-heading { position: relative; }
+:is(.brand, .tier, .checkout-summary)::before,
+:is(.hero-media-wrap, .cta-final, .install-hero, .hiw-head, .checkout-heading)::after,
+.section-head:has(+ .pricing-grid)::after, .winter-ornaments span::after,
+.footer-grid::before {
+  content: "";
+  position: absolute;
+  display: block;
+  background: var(--toy) center/contain no-repeat;
+  pointer-events: none;
+  image-rendering: pixelated;
+  filter: var(--toy-shadow);
+}
+.brand::before {
+  --toy: url("../assets/winter/hat.png");
+  width: 28px;
+  height: 23px;
+  top: -9px;
+  left: -2px;
+  transform: scaleX(-1) rotate(13deg);
+}
+
+.nav-link.active, .mobile-menu .nav-link.active {
+  background: color-mix(in srgb, var(--berry) 10%, transparent);
+  color: var(--berry);
+}
+.btn-primary, .tier-badge {
+  --accent: var(--berry-button);
+  --accent-hover: var(--berry-deep);
+  --accent-press: var(--berry-deep);
+  --on-accent: var(--berry-ink);
+  --shadow-accent: 0 3px 11px -4px #c332505c;
+  --accent-glow: #ef485d55;
+}
+.section-head .eyebrow, .overline, .tier.featured .tier-name { color: var(--berry); }
+.section-head .eyebrow::before, .section-head .eyebrow::after { background: currentColor; }
+
+/* Real space on the card edge, clear of the amount and recommendation label. */
+.tier, .checkout-summary {
+  --toy: url("../assets/winter/hat.png");
+  --trim: var(--accent);
+  background: linear-gradient(215deg, color-mix(in srgb, var(--trim) 10%, transparent), transparent 170px) var(--glass);
+}
+.tier.featured, .checkout-summary.winter-pro {
+  --toy: url("../assets/winter/hat-star.png");
+  --trim: var(--berry);
+}
+.tier.featured {
+  border-color: var(--berry);
+  box-shadow: var(--glass-shadow), 0 0 0 1px var(--berry) inset;
+}
+.tier::before, .checkout-summary::before {
+  z-index: 1;
+  width: 112px;
+  height: 91px;
+  top: -37px;
+  right: 3px;
+  transform: rotate(9deg);
+  transform-origin: 50% 80%;
+}
+.checkout-summary::before { width: 83px; height: 68px; top: -26px; }
+.tier:first-child::before { transform: scaleX(-1) rotate(-8deg); }
+@media (max-width: 880px) {
+  .pricing-grid { gap: 58px; }
+  .section-head:has(+ .pricing-grid) { margin-bottom: 60px; }
+  .tier::before { width: 98px; height: 80px; top: -32px; }
+}
+@media (max-width: 360px) {
+  .tier::before { width: 78px; height: 63px; top: -24px; }
+  .tier-price { font-size: 34px; }
+}
+
+/* Pairs of models frame the copy; none participate in hit testing. */
+.winter-ornaments {
+  position: absolute;
+  top: 70px;
+  left: max(calc(50% - 515px), 7vw);
+  pointer-events: none;
+  display: flex;
+  gap: 24px;
+  z-index: -1;
+}
+.winter-ornaments span { position: relative; width: var(--size); height: var(--drop); }
+.winter-ornaments span::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: -2px;
+  left: calc(50% - 1px);
+  width: 2px;
+  background: linear-gradient(#c4813759, #d99a42);
+}
+.winter-ornaments span::after {
+  width: var(--size); height: calc(var(--size) * 1.28);
+  top: 100%; left: 0;
+}
+.cranberry { --toy: url("../assets/winter/bauble.png"); --size: 62px; --drop: 71px; }
+.spruce { --toy: url("../assets/winter/teal.png"); --size: 43px; --drop: 38px; }
+.gold { --toy: url("../assets/winter/star.png"); --size: 36px; --drop: 94px; }
+.gold::after { margin-top: -6px; }
+.section-head:has(+ .pricing-grid)::after, .install-hero::after {
+  --toy: url("../assets/winter/tree.png");
+  right: 3%;
+  top: -28px;
+  width: min(16vw, 174px); height: min(22vw, 238px);
+}
+.install-hero::after { top: 24px; }
+.hiw-head::after, .checkout-heading::after {
+  --toy: url("../assets/winter/snowman.png");
+  left: calc(100% + 24px); top: 0;
+  width: clamp(148px, 16vw, 225px); height: 100%;
+}
+.checkout-heading::after { width: 150px; }
+main:has(.hiw-head, .checkout-heading) .winter-ornaments { display: none; }
+.hero-media-wrap::after {
+  --toy: url("../assets/winter/tree.png");
+  width: clamp(104px, 12vw, 175px);
+  aspect-ratio: .74;
+  right: max(-8vw, -127px); bottom: -22px;
+  z-index: 3;
+}
+main:has(.hero) .winter-ornaments {
+  left: calc(50% + 45px);
+  gap: 14px;
+  z-index: 1;
+}
+main:has(.hero) .cranberry { --size: 43px; --drop: 39px; }
+main:has(.hero) .spruce { --size: 28px; --drop: 21px; }
+main:has(.hero) .gold { --size: 24px; --drop: 51px; }
+.cta-final::after {
+  --toy: url("../assets/winter/parcel.png");
+  right: 5%; bottom: -14px;
+  width: 116px; height: 124px;
+  transform: rotate(11deg);
+}
+.footer-grid { position: relative; }
+.footer-grid::before {
+  --toy: url("../assets/winter/snowman.png");
+  right: 1%; top: -93px; width: 98px; height: 120px;
+}
+
+@media (max-width: 1359px) {
+  .hero-media-wrap::after { right: min(-16px, calc(577px - 50vw)); width: clamp(96px, 10vw, 135px); }
+}
+@media (max-width: 1060px) {
+  .nav-links { margin-left: 0; }
+  .nav-link { padding-inline: 9px; }
+  .nav-inner { gap: 10px; }
+  .nav .brand-sub { display: none; }
+  .winter-ornaments { gap: 10px; left: 4vw; }
+  .cranberry { --size: 46px; }
+  .spruce { --size: 32px; }
+  .gold { --size: 25px; }
+  .section-head:has(+ .pricing-grid)::after { right: 1%; width: 13vw; }
+  .checkout-heading::after, .hiw-head::after { display: none; }
+  .cta-final::after { width: 80px; height: 92px; }
+}
+@media (max-width: 880px) {
+  .winter-ornaments, main:has(.hero) .winter-ornaments { left: auto; right: 6vw; top: 67px; gap: 15px; }
+  .winter-ornaments .gold, .winter-ornaments .spruce { display: none; }
+  .winter-ornaments .cranberry { --size: 44px; --drop: 23px; }
+  .hero-media-wrap::after { width: clamp(64px, 15vw, 113px); bottom: -20px; }
+  .section-head:has(+ .pricing-grid)::after { display: none; }
+  .install-hero::after { left: 6%; width: 90px; height: 122px; top: 26px; }
+  .cta-final::after { width: 55px; height: 62px; }
+  main:has(.hero) .winter-ornaments { display: none; }
+}
+@media (max-width: 640px) {
+  .nav .brand::before { width: 24px; top: -8px; }
+  .nav-inner { padding-inline: 10px 6px; }
+  .nav-right { gap: 4px; }
+  .winter-ornaments .cranberry { --size: 31px; --drop: 22px; }
+  .install-hero::after { width: 70px; height: 92px; top: 28px; }
+  .footer-grid::before { width: 70px; height: 82px; top: -62px; }
+  .hero-media-wrap::after { right: -11px; }
+}
+@media (max-width: 360px) {
+  .nav .brand { gap: 5px; }
+  .nav .brand-name { font-size: 15px; }
+  .nav-inner { gap: 3px; }
+  .nav-right { gap: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .winter-snow::before { animation: winter-fall 18s linear infinite; }
+  .winter-snow::after { animation: winter-fall 25s linear infinite; }
+  @keyframes winter-fall {
+    0% { transform: translate(0,0); }
+    25% { transform: translate(26px,90px); }
+    65% { transform: translate(-16px,234px); }
+    100% { transform: translate(0,360px); }
+  }
+  .winter-snow::after { animation-name: winter-drift; }
+  @keyframes winter-drift {
+    from { transform: translate(0,0); }
+    60% { transform: translate(25px,151.2px); }
+    to { transform: translate(0,252px); }
+  }
+  .winter-ornaments span { transform-origin: 50% 0; animation: winter-swing 5.8s ease-in-out infinite alternate; }
+  .winter-ornaments .spruce { animation-delay: -3.4s; }
+  .winter-ornaments .gold { animation-delay: -1.4s; }
+  @keyframes winter-swing { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+  .tier::before { transition: rotate .38s var(--ease); }
+  .tier:is(:hover, :focus-within)::before { rotate: -7deg; }
+}
+@media print {
+  .winter-woods, .winter-snow, .winter-ornaments, .winter-switch, .brand::before,
+  .tier::before, .checkout-summary::before, .hero-media-wrap::after, .cta-final::after,
+  .hiw-head::after, .checkout-heading::after, .install-hero::after,
+  .section-head:has(+ .pricing-grid)::after, .footer-grid::before { display: none; }
+}
+
+.public-preview-note {position:relative; z-index:2; text-align:center; color:var(--berry); padding:20px 20px 0; font-size:.78rem; font-weight:800; letter-spacing:.025em}
+.checkout-telegram-link[aria-disabled=true] { cursor:default; }
+@media (max-width:640px) { .public-preview-note {padding-top:14px; font-size:.68rem} }
+
+.preview-still {display:block; max-width:100%; width:100%;height:auto;object-fit:contain;} .browser > .preview-still, .frame > .preview-still {border-radius:inherit}
