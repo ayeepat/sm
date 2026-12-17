@@ -285,6 +285,79 @@ main:has(.hero) .gold { --size: 24px; --drop: 51px; }
   .section-head:has(+ .pricing-grid)::after, .footer-grid::before { display: none; }
 }
 
+/* --- v2 studio-lit sculpture adjustments --- */
+/*
+ * Christmas edition, second pass: studio-lit miniature sculptures.
+ * Load after winter.css. The original pine silhouette/seasonal palette stays.
+ * All cutouts are transparent local WebP generated from original Blender meshes.
+ */
+:root {
+  --sculpture-fir: url("../assets/winter/v2/globe.webp");
+  --sculpture-gift: url("../assets/winter/v2/gift.webp");
+  --sculpture-snowman: url("../assets/winter/v2/snowman.webp");
+  --sculpture-ornament: url("../assets/winter/v2/ornament.webp");
+  --sculpture-plus: url("../assets/winter/v2/plus.webp");
+  --sculpture-pro: url("../assets/winter/v2/pro.webp");
+  --sculpture-shadow: drop-shadow(0 3px 1px #172f3522) drop-shadow(0 9px 10px #29202234);
+}
+:is(.brand,.tier,.checkout-summary)::before,
+:is(.hero-media-wrap,.cta-final,.install-hero,.hiw-head,.checkout-heading)::after,
+.section-head:has(+ .pricing-grid)::after, .winter-ornaments span::after,
+.footer-grid::before {
+  image-rendering: auto;
+  filter: var(--sculpture-shadow);
+}
+.brand::before { --toy: var(--sculpture-plus); }
+.tier, .checkout-summary { --toy: var(--sculpture-plus); }
+.tier.featured, .checkout-summary.winter-pro { --toy: var(--sculpture-pro); }
+.tier::before, .checkout-summary::before { transform: rotate(7deg); }
+.tier:first-child::before, .checkout-summary.winter-pro::before { transform: rotate(-7deg); }
+.tier.featured::before { transform: rotate(-4deg); }
+.hero-media-wrap::after { --toy: var(--sculpture-fir); }
+.install-hero::after, .checkout-heading::after, .cta-final::after { --toy: var(--sculpture-gift); }
+.hiw-head::after, .footer-grid::before { --toy: var(--sculpture-snowman); }
+.section-head:has(+ .pricing-grid)::after { --toy: var(--sculpture-ornament); transform: rotate(12deg); }
+.cranberry { --toy: var(--sculpture-ornament); }
+.spruce { --toy: var(--sculpture-ornament); }
+.spruce::after { filter: hue-rotate(139deg) var(--sculpture-shadow); }
+.gold { display: none; }
+@media (max-width: 1060px) {
+  .section-head:has(+ .pricing-grid)::after { right: 0; }
+}
+@media (max-width: 880px) {
+  .hiw-head::after {
+    display: block;
+    position: relative;
+    left: auto; top: auto;
+    margin: 12px 0 -4px auto;
+    width: 76px; aspect-ratio: 1;
+    height: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.tier,.checkout-summary)::before,
+  :is(.hero-media-wrap,.install-hero,.hiw-head)::after {
+    transition: transform .42s cubic-bezier(.21,.75,.3,1), filter .3s ease-out;
+  }
+  .tier, .checkout-summary {
+    transition: box-shadow .32s ease-out, border-color .28s ease-out;
+  }
+  :is(.tier,.checkout-summary):focus-within::before { transform: translateY(-6px) rotate(-3deg) scale(1.08); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :is(.tier,.checkout-summary):hover::before {
+    transform: translateY(-8px) rotate(-9deg) scale(1.13);
+    filter: drop-shadow(0 5px 2px #20232825) drop-shadow(0 10px 12px #2f172c50);
+  }
+  :is(.tier,.checkout-summary):hover {
+    border-color: var(--trim);
+    box-shadow: var(--glass-shadow), 0 2px 17px color-mix(in srgb,var(--trim) 18%,transparent);
+  }
+  :is(.hero-media-wrap,.install-hero,.hiw-head):hover::after {
+    transform: translateY(-6px) rotate(3.5deg) scale(1.04);
+  }
+}
+
 .public-preview-note {position:relative; z-index:2; text-align:center; color:var(--berry); padding:20px 20px 0; font-size:.78rem; font-weight:800; letter-spacing:.025em}
 .checkout-telegram-link[aria-disabled=true] { cursor:default; }
 @media (max-width:640px) { .public-preview-note {padding-top:14px; font-size:.68rem} }
